@@ -1,4 +1,8 @@
 on: [push, pull_request]
+env:
+  # FlexASIO's bundled PortAudio and libsndfile declare a CMake minimum older than 3.5, which CMake 4.0+
+  # (now on the GitHub runners) rejects. This makes CMake accept them; the sub-builds inherit it.
+  CMAKE_POLICY_VERSION_MINIMUM: '3.5'
 jobs:
   build:
     runs-on: windows-latest
