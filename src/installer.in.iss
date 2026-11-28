@@ -29,5 +29,11 @@ Source:"..\..\*.txt"; DestDir:"{app}"; Flags: ignoreversion
 Source:"..\..\*.md"; DestDir:"{app}"; Flags: ignoreversion
 Source:"..\..\*.jpg"; DestDir:"{app}"; Flags: ignoreversion
 
+[Registry]
+; Where the driver looks for the control window when a DAW opens the ASIO control panel.
+Root: HKLM; Subkey: "Software\ArchASIOControl\Install"; ValueType: string; ValueName: "InstallPath"; ValueData: "{app}\x64"; Flags: uninsdeletekey; Check: Is64BitInstallMode
+
 [Run]
+; Make sure a working configuration exists right after installing.
+Filename:"{app}\x64\ArchASIOControl.exe"; Parameters: "-defaults"; Flags: runhidden; Check: Is64BitInstallMode
 Filename:"https://github.com/dechamps/FlexASIO/blob/@DECHAMPS_CMAKEUTILS_GIT_DESCRIPTION@/README.md"; Description:"Open README"; Flags: postinstall shellexec nowait skipifsilent

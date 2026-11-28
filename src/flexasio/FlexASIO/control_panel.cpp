@@ -67,24 +67,24 @@ namespace flexasio {
 
 		UniqueHKEY OpenFlexAsioGuiInstallRegistryKey() {
 			HKEY registryKey;
-			const auto regOpenKeyError = ::RegOpenKeyExW(HKEY_LOCAL_MACHINE, L"Software\\Fabrikat\\FlexASIOGUI\\Install", {}, KEY_QUERY_VALUE | KEY_WOW64_64KEY, &registryKey);
-			if (regOpenKeyError != ERROR_SUCCESS) throw std::system_error(regOpenKeyError, std::system_category(), "Unable to open FlexASIOGUI registry key");
+			const auto regOpenKeyError = ::RegOpenKeyExW(HKEY_LOCAL_MACHINE, L"Software\\ArchASIOControl\\Install", {}, KEY_QUERY_VALUE | KEY_WOW64_64KEY, &registryKey);
+			if (regOpenKeyError != ERROR_SUCCESS) throw std::system_error(regOpenKeyError, std::system_category(), "Unable to open ArchASIOControl registry key");
 			return UniqueHKEY(registryKey);
 		}
 
 		std::wstring GetFlexAsioGuiInstallDirectory() {
-			Log() << "Attempting to open FlexASIOGUI install registry key";
+			Log() << "Attempting to open ArchASIOControl install registry key";
 			const auto installRegistryKey = OpenFlexAsioGuiInstallRegistryKey();
 
-			Log() << "Attempting to query FlexASIOGUI install path registry value";
+			Log() << "Attempting to query ArchASIOControl install path registry value";
 			return GetStringRegistryValue(installRegistryKey.get(), L"InstallPath");
 		}
 
 		void OpenFlexAsioGui(HWND windowHandle) {
 			const auto installDirectory = GetFlexAsioGuiInstallDirectory();
-			Log() << "FlexASIOGUI install directory: " << ConvertToUTF8(installDirectory);
+			Log() << "ArchASIOControl install directory: " << ConvertToUTF8(installDirectory);
 
-			Execute(windowHandle, installDirectory + L"\\FlexASIOGUI.exe");
+			Execute(windowHandle, installDirectory + L"\\ArchASIOControl.exe");
 		}
 		
 		void OpenConfigurationDocs(HWND windowHandle) {

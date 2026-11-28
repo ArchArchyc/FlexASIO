@@ -79,6 +79,11 @@ jobs:
         with:
           name: FlexASIO-x86-Release
           path: src/out/install/x86-Release
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      # Published into the x64 install folder so the installer picks it up with the other x64 files.
+      - run: dotnet publish src/ArchASIOControl/ArchASIOControl.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:DebugType=none -o src/out/install/x64-Release/bin
       - run: cmake -P installer.cmake
         working-directory: src
       - uses: actions/upload-artifact@v4

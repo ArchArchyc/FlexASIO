@@ -1,0 +1,55 @@
+<Window x:Class="ArchASIOControl.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ArchASIO Control"
+        Width="450" SizeToContent="Height" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen"
+        Activated="Window_Activated">
+
+    <StackPanel Margin="10">
+
+        <GroupBox Padding="8">
+            <GroupBox.Header>
+                <TextBlock Text="Buffer length (samples)" FontSize="12"/>
+            </GroupBox.Header>
+            <StackPanel>
+                <UniformGrid x:Name="BufferPanel" Columns="5">
+                    <RadioButton Content="256" Tag="256" GroupName="buffer" Checked="Buffer_Checked"/>
+                    <RadioButton Content="512" Tag="512" GroupName="buffer" Checked="Buffer_Checked"/>
+                    <RadioButton Content="1024" Tag="1024" GroupName="buffer" Checked="Buffer_Checked"/>
+                    <RadioButton Content="2048" Tag="2048" GroupName="buffer" Checked="Buffer_Checked"/>
+                    <RadioButton x:Name="CustomBufferRadio" Content="Custom" GroupName="buffer"
+                                 Checked="Buffer_Checked"/>
+                </UniformGrid>
+                <StackPanel x:Name="CustomBufferPanel" Margin="0,6,0,0" Visibility="Collapsed">
+                    <TextBlock x:Name="BufferValueText" TextAlignment="Center" FontSize="16"/>
+                    <Slider x:Name="BufferSlider" Minimum="0" Maximum="8" TickFrequency="1"
+                            IsSnapToTickEnabled="True" TickPlacement="BottomRight"
+                            ValueChanged="BufferSlider_ValueChanged"/>
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
+
+        <TextBlock Text="Output" Margin="0,8,0,3"/>
+        <ComboBox x:Name="OutputBox" SelectionChanged="OutputBox_SelectionChanged"/>
+
+        <TextBlock Text="Input" Margin="0,7,0,3"/>
+        <ComboBox x:Name="InputBox" SelectionChanged="InputBox_SelectionChanged"/>
+
+        <GroupBox Padding="4,2,4,2" Margin="0,8,0,0" HorizontalAlignment="Left">
+            <GroupBox.Header>
+                <TextBlock Text="Mode" FontSize="12"/>
+            </GroupBox.Header>
+            <StackPanel Orientation="Horizontal">
+                <RadioButton x:Name="SharedRadio" Content="Shared" GroupName="mode" Margin="0,0,24,0"
+                             ToolTip="Plays alongside other apps." Checked="Mode_Checked"/>
+                <RadioButton x:Name="ExclusiveRadio" Content="Exclusive" GroupName="mode"
+                             ToolTip="Locks the device to your DAW for the lowest latency. Your DAW must run at a sample rate the device supports natively."
+                             Checked="Mode_Checked"/>
+            </StackPanel>
+        </GroupBox>
+
+        <TextBlock Text="Changes save automatically." Opacity="0.65" Margin="0,8,0,0"/>
+
+    </StackPanel>
+</Window>

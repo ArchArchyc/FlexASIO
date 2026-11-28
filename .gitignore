@@ -2,3 +2,7 @@
 .vs/
 CMakeSettings.json
 out/
+
+# .NET control window
+src/ArchASIOControl/bin/
+src/ArchASIOControl/obj/
